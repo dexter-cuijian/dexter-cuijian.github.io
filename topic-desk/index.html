@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src http://127.0.0.1:8787; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="打开本机小红书选题台，采集资讯、筛选稿件和整理素材。">
+  <title>小红书选题台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./launch.js" type="module"></script>
+</head>
+<body>
+  <main id="launcher">
+    <a href="/" class="home">返回首页</a>
+    <h1>小红书选题台</h1>
+    <p>连接本机选题台后，可以采集资讯、筛选文案和整理素材。</p>
+    <div class="actions">
+      <button id="connect" type="button">打开选题台</button>
+      <a href="http://127.0.0.1:8787/" target="_blank" rel="noopener noreferrer">直接打开本机版</a>
+    </div>
+    <p id="status" role="status"></p>
+    <noscript><p>在新标签页打开本机版即可使用。</p></noscript>
+  </main>
+  <div id="workspace" hidden></div>
+</body>
+</html>
