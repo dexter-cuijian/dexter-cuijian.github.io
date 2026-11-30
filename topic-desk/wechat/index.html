@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>公众号写作 · 选题台</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./wechat.css">
+  <script type="module" src="./wechat.mjs"></script>
+</head>
+<body>
+  <main class="wechat">
+    <header class="top">
+      <div><a href="../">返回选题台</a><h1>公众号写作</h1></div>
+      <button id="copy-prompt" class="button secondary" type="button">复制给 Codex 的写作任务</button>
+    </header>
+    <div class="wechat-fields">
+      <section class="wechat-panel">
+        <h2>今日主题与素材</h2>
+        <label>今日主题<input id="topic" maxlength="160" placeholder="例如：小团队怎样使用 AI 编程工具"></label>
+        <label>目标读者与写作要求<textarea id="profile" rows="3" placeholder="读者、角度、目标字数、需要避开的内容"></textarea></label>
+        <label>来源台账<textarea id="sources" rows="7" placeholder="每行一条：来源名称 | https://链接 | 可支持的事实或要点"></textarea></label>
+        <label>事实缺口或来源冲突<textarea id="gaps" rows="3" placeholder="有未解决的事实或冲突时，记在这里"></textarea></label>
+        <label class="check"><input id="research" type="checkbox"> 在交给 Codex 的任务中允许联网查找公开来源</label>
+      </section>
+      <section class="wechat-panel">
+        <h2>草稿与发布前检查</h2>
+        <label>推荐标题<input id="title" maxlength="120"></label>
+        <label>文章摘要<textarea id="summary" rows="2" maxlength="500"></textarea></label>
+        <label>正文<textarea id="body" rows="8" placeholder="填入核对后的正文或从 Codex 粘贴草稿"></textarea></label>
+        <label>配图与版权备注<textarea id="images" rows="2" placeholder="图片位置、来源和授权情况"></textarea></label>
+        <label class="check"><input id="verified" type="checkbox"> 我已逐条核对关键事实、引文和来源</label>
+        <label class="check"><input id="rights" type="checkbox"> 我已检查标题、图片版权及隐私风险</label>
+        <button id="export" class="button primary" type="button">导出发布包</button>
+      </section>
+    </div>
+    <p class="wechat-status" id="status" role="status"></p>
+  </main>
+</body>
+</html>

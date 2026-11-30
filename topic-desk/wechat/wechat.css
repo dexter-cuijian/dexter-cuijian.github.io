@@ -1,0 +1,12 @@
+.wechat{max-width:1100px;margin:auto;padding:32px 22px}
+.wechat .top{margin-bottom:20px}
+.wechat .top a{font-size:14px;color:var(--muted)}
+.wechat .top h1{margin-top:9px}
+.wechat-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wechat-panel{display:grid;align-content:start;gap:13px;background:var(--surface);border-radius:10px;padding:20px;min-width:0}
+.wechat-panel label{display:grid;gap:6px}
+.wechat-panel .check{display:flex;align-items:center;gap:8px}
+.wechat-panel .check input{width:auto}
+.wechat-panel .button{justify-self:start}
+.wechat-status{color:var(--muted);min-height:1.5em;margin-top:14px}
+@media(max-width:720px){.wechat-fields{grid-template-columns:1fr}.wechat{padding:20px 14px}}

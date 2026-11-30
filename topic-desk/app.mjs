@@ -176,6 +176,15 @@ function renderEditor(item) {
   editor.append(controls);
   const references = node('div','external-links');
   references.append(link(item.index && !item.detailUrl ? '打开新闻索引结果' : '打开原文',item.detailUrl || item.url));
+  references.append(button('用于公众号写作','quiet',()=>{
+    const current=values();
+    try {
+      sessionStorage.setItem('topic-desk:wechat:import',JSON.stringify({topic:current.title,
+        source:item.platform || item.source,url:item.detailUrl || item.url,
+        notes:(topicPreview(current.body)||'需核实：先打开原文提取事实').replaceAll('|','｜')}));
+      location.href='./wechat/';
+    } catch {notice('浏览器暂时无法带入选题');}
+  }));
   if (item.video && item.video !== item.url) references.append(link('打开视频',item.video));
   if (item.socialLink) references.append(link('社媒原帖',item.socialLink));
   references.append(button('导出 Markdown','quiet',()=>{
@@ -314,7 +323,7 @@ function renderReports() {
   reports.forEach(report => {
     const row = node('div','report');
     const result = report.state === 'running' ? '采集中' : report.state === 'ok'
-      ? '获取 '+report.count+' 条 · 新增 '+report.added+' 条' : '未获取';
+      ? '获取 '+report.count+' 条'+(Number.isInteger(report.added)?' · 新增 '+report.added+' 条':'') : '未获取';
     row.append(node('span','',report.name),node('span','',[result,report.message].filter(Boolean).join(' · ')));
     container.append(row);
   });
@@ -324,12 +333,13 @@ function renderReports() {
 q('collect').addEventListener('click',async event => {
   const control = event.currentTarget;
   await busy(control,async () => {
-    control.textContent='正在载入资讯…';
+    control.textContent='正在在线采集…';
+    q('run-info').textContent='正在重新采集资讯，本轮完成后自动更新';
     const result=await api('collect','POST');
     await refresh();
-    notice(result.added ? '已载入 '+result.added+' 条新选题' : '已载入云端最新结果，本次无新增');
+    notice('本轮采集完成 · '+result.successful+' 个来源返回 · 新增 '+result.added+' 条');
   });
-  control.textContent='一键获取资讯';
+  render();
 });
 q('add').addEventListener('click',() => {
   const url = field('Instagram 帖子或 Reel 链接，每行一条','ig-url','',{rows:4,max:1600,placeholder:'https://www.instagram.com/p/…/'});

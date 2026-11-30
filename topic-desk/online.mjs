@@ -1,6 +1,7 @@
 import {accountGroups,accountLimit,defaultAccounts} from './accounts.mjs';
 import {publicationCopy} from './copy.mjs';
 
+const liveCollector = 'https://dexter-topic-desk-collector.tensor-auto-3840.chatgpt.site/collect';
 const remote = 'https://raw.githubusercontent.com/dexter-cuijian/dexter-cuijian.github.io/topic-desk-feed/catalog.json';
 const periods = new Set(['7','30','forever']);
 const states = new Set(['inbox','shortlist','archived']);
@@ -100,9 +101,9 @@ function mergeCatalog(state,catalog) {
   return added;
 }
 
-async function fetchCatalog(refresh=false) {
+async function fetchCatalog() {
   const onsite=new URL('./catalog.json',import.meta.url);
-  const candidates=refresh?[remote+'?t='+Date.now(),onsite]:[remote,onsite];
+  const candidates=[remote,onsite];
   for (const url of candidates) {
     try {
       const res=await fetch(url,{signal:AbortSignal.timeout(5000),cache:'no-store'});
@@ -148,8 +149,14 @@ async function updateItem(id,callback) {
 export async function onlineRequest(path,method='GET',value={}) {
   if (path==='state') return onlineState();
   if (path==='collect') {
-    const feed=await fetchCatalog(true);
-    return update(state=>({added:mergeCatalog(state,feed),lastRun:feed.lastRun}));
+    const response=await fetch(liveCollector,{method:'POST',credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(90000)})
+      .catch(error=>{throw new Error(error.name==='TimeoutError'?'在线采集超时，请稍后重试。':'无法连接在线采集服务，请稍后重试。');});
+    const feed=await response.json().catch(()=>null);
+    if (!response.ok) throw new Error(feed?.error || '在线采集失败，请稍后重试。');
+    if (!Array.isArray(feed?.items) || !feed.items.length || !Array.isArray(feed.reports) || !Number.isFinite(Date.parse(feed.lastRun))) {
+      throw new Error('在线采集未返回有效结果。');
+    }
+    return update(state=>({added:mergeCatalog(state,feed),lastRun:feed.lastRun,successful:feed.reports.filter(report=>report.state==='ok').length}));
   }
   if (path==='retention') {
     if (!periods.has(value.retention)) throw new Error('保留期只能选 7 天、30 天或一直保留。');
