@@ -1,0 +1,50 @@
+name: Collect Topic Desk news
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '22 */4 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: topic-desk-catalog
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: 24
+      - name: Install collection dependencies
+        run: |
+          npm ci --prefix tools/topic-desk
+          pipx install gallery-dl==1.32.21
+      - name: Collect public news
+        run: |
+          git fetch origin refs/heads/topic-desk-feed || true
+          if git show FETCH_HEAD:catalog.json > "$RUNNER_TEMP/previous.json" && test -s "$RUNNER_TEMP/previous.json"; then
+            node tools/topic-desk/collect.mjs "$RUNNER_TEMP/catalog.json" "$RUNNER_TEMP/previous.json"
+          else
+            node tools/topic-desk/collect.mjs "$RUNNER_TEMP/catalog.json" topic-desk/catalog.json
+          fi
+      - name: Publish public catalog
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/topic-desk-feed; then
+            git switch -c topic-desk-feed --track origin/topic-desk-feed
+          elif git show FETCH_HEAD:catalog.json >/dev/null 2>&1; then
+            git switch -c topic-desk-feed FETCH_HEAD
+          else
+            git switch --orphan topic-desk-feed
+          fi
+          cp "$RUNNER_TEMP/catalog.json" catalog.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "Refresh public Topic Desk catalog"
+          git push origin HEAD:refs/heads/topic-desk-feed

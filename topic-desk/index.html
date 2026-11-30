@@ -3,24 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src http://127.0.0.1:8787; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="打开本机小红书选题台，采集资讯、筛选稿件和整理素材。">
-  <title>小红书选题台</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src https: blob:; media-src https: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>选题台 · 小红书工作台</title>
   <link rel="stylesheet" href="./style.css">
-  <script src="./launch.js" type="module"></script>
+  <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <main id="launcher">
-    <a href="/" class="home">返回首页</a>
-    <h1>小红书选题台</h1>
-    <p>连接本机选题台后，可以采集资讯、筛选文案和整理素材。</p>
-    <div class="actions">
-      <button id="connect" type="button">打开选题台</button>
-      <a href="http://127.0.0.1:8787/" target="_blank" rel="noopener noreferrer">直接打开本机版</a>
-    </div>
-    <p id="status" role="status"></p>
-    <noscript><p>在新标签页打开本机版即可使用。</p></noscript>
-  </main>
-  <div id="workspace" hidden></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true">选</span><div><strong>选题台</strong><span>小红书工作台</span></div></div>
+      <nav id="navigation" aria-label="选题分类"></nav>
+      <div class="sidebar-bottom">
+        <button id="accounts" class="side-button">关注账号</button>
+        <button id="sources" class="side-button">来源与采集记录</button>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <div><h1 id="page-title">待筛选</h1><p id="run-info">正在打开选题池</p></div>
+        <div class="actions">
+          <label class="retention-control">保留期限
+            <select id="retention" aria-label="保留期限" title="从加入选题池起计算，过期选题及附件会从此浏览器移除">
+              <option value="7">7 天</option>
+              <option value="30" selected>30 天</option>
+              <option value="forever">一直保留</option>
+            </select>
+          </label>
+          <button id="add" class="button secondary">导入 Ins 原帖</button>
+          <button id="collect" class="button primary">一键获取资讯</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <section class="queue" aria-labelledby="list-title">
+          <div class="list-tools">
+            <div class="section-title"><h2 id="list-title">选题列表</h2><span id="count"></span></div>
+            <label class="visually-hidden" for="query">搜索选题</label>
+            <input id="query" type="search" placeholder="搜索标题或来源" autocomplete="off">
+          </div>
+          <div id="items" class="items"></div>
+        </section>
+        <section id="detail" class="editor" aria-label="文案编辑"></section>
+      </div>
+    </main>
+  </div>
+  <aside id="toast" role="status" aria-live="polite" hidden></aside>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" class="button secondary" aria-label="关闭">关闭</button></div>
+    <div id="dialog-body"></div>
+  </dialog>
 </body>
 </html>
