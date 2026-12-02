@@ -1,0 +1,277 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f3ef;
+  --surface: #eae8df;
+  --ink: #1c2420;
+  --quiet: #4d564e;
+  --night: #0d1220;
+  --cream: #f7f6f0;
+  --mint: #a2e8c9;
+  --gutter: clamp(1.125rem, 5vw, 4.5rem);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.shell {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  left: var(--gutter);
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.masthead, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.masthead {
+  min-height: 4.5rem;
+}
+
+.wordmark {
+  font: 750 1.375rem/1 system-ui, sans-serif;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.nav, .project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.875rem, 2.5vw, 2.25rem);
+  align-items: center;
+}
+
+.nav a, .footer a, .project-links a, .primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a, .footer a {
+  font-size: 0.9375rem;
+}
+
+.nav a:hover, .footer a:hover, .project-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem 3rem;
+  padding-block: clamp(2rem, 4.3vw, 3.75rem) clamp(2rem, 3.6vw, 3.25rem);
+}
+
+.intro h1 {
+  font-size: clamp(3rem, 8.25vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.07em;
+}
+
+.intro p {
+  flex: none;
+  margin-block-end: 0.2em;
+  font-size: clamp(1rem, 1.52vw, 1.375rem);
+  color: var(--quiet);
+}
+
+.arcade {
+  display: grid;
+  grid-template-columns: 0.61fr 1fr;
+  align-items: stretch;
+  background: var(--night);
+  color: var(--cream);
+}
+
+.arcade-copy {
+  align-self: center;
+  padding: clamp(1.5rem, 4vw, 3.625rem);
+}
+
+.arcade h2 {
+  margin-block-end: 0.8rem;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+}
+
+.arcade-description {
+  max-width: 19rem;
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+}
+
+.primary-link {
+  justify-content: space-between;
+  min-width: 8.5rem;
+  margin-block-start: 1.4rem;
+  padding-inline: 1rem;
+  background: var(--mint);
+  color: var(--night);
+}
+
+.primary-link:hover {
+  background: #c3f2dd;
+}
+
+.primary-link:focus-visible {
+  outline-color: var(--cream);
+}
+
+.arrow {
+  font-family: system-ui, sans-serif;
+}
+
+.arcade-cover {
+  position: relative;
+  min-width: 0;
+  min-height: 21rem;
+  overflow: hidden;
+}
+
+.arcade-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 88% center;
+}
+
+.arcade-cover figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  padding: 0.35rem 0.7rem;
+  color: var(--cream);
+  background: var(--night);
+  font-size: 0.875rem;
+}
+
+.directory {
+  margin-block-start: clamp(2.75rem, 5.5vw, 4.75rem);
+}
+
+.directory > h2 {
+  margin-block-end: 1.125rem;
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  background: var(--surface);
+  padding: clamp(1.25rem, 2.8vw, 2.5rem);
+}
+
+.project h3 {
+  margin-block-end: 0.625rem;
+  font-size: clamp(1.5rem, 2.75vw, 2.375rem);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.project h3 span {
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.project > p {
+  max-width: 28rem;
+  color: var(--quiet);
+}
+
+.project-links {
+  margin-block-start: auto;
+  padding-block-start: 0.8rem;
+}
+
+.project-links a {
+  text-decoration: underline;
+  text-decoration-color: #888f82;
+  text-underline-offset: 0.25em;
+}
+
+.project-links a:hover {
+  text-decoration-color: currentColor;
+}
+
+.footer {
+  padding-block: clamp(1.75rem, 4.5vw, 3.5rem) 1.5rem;
+}
+
+@media (max-width: 45rem) {
+  .masthead {
+    min-height: 4.25rem;
+  }
+
+  .intro {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.8rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.625rem, 12vw, 5.25rem);
+  }
+
+  .arcade, .project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arcade-cover {
+    min-height: 0;
+    aspect-ratio: 1.66;
+  }
+}
